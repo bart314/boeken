@@ -60,7 +60,7 @@ var svg = d3.select("#main-graph")
           `translate(${margin.left},${margin.top})`)
 
 // Read dummy data
-d3.json("network.json", json => {
+d3.json("data_network.json", json => {
   
   const allNodes = json.nodes.map( d => d.titel )
 
@@ -108,8 +108,8 @@ d3.json("network.json", json => {
   var idToNode = {};
   json.nodes.forEach( n => idToNode[n.nr] = n )
   // Cool, now if I do idToNode["2"].name I've got the name of the node with id 2
-  console.log(y(idToNode['65'].titel))
-  console.log(idToNode['65'].titel)
+  //console.log(y(idToNode['65'].titel))
+  //console.log(idToNode['65'].titel)
   // console.log(idToNode)
 
   function arc(y1, y2) {
@@ -168,19 +168,19 @@ d3.json("network.json", json => {
         }
       })
   
-    // lines
-    //   .transition()
-    //   .duration(750)
-    //   .attrTween('d', d => {
-    //     try {
-    //       const y1s = d3.interpolateNumber(org_y(idToNode[d.source].titel), y(idToNode[d.source].titel))
-    //       const y2s = d3.interpolateNumber(org_y(idToNode[d.target].titel), y(idToNode[d.target].titel))
+    lines
+      .transition()
+      .duration(750)
+      .attrTween('d', d => {
+        try {
+          const y1s = d3.interpolateNumber(org_y(idToNode[d.source].titel), y(idToNode[d.source].titel))
+          const y2s = d3.interpolateNumber(org_y(idToNode[d.target].titel), y(idToNode[d.target].titel))
         
-    //       return t => arc(y1s(t), y2s(t))
-    //     } catch(error) {
-    //       console.error(error)
-    //     }
-    //   })
+          return t => arc(y1s(t), y2s(t))
+        } catch(error) {
+          console.error(error)
+        }
+      })
   }))
 })
 
