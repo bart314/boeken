@@ -30,9 +30,9 @@ if (el) {
   .then( json => {
     const aantal = json.total
     const nr = el.dataset.nr
-    adding = (nr<77) ? ' (sinds 17 augustus 2025)' : ''
+    let adding = (nr<77) ? ' (sinds 17 augustus 2025)' : ''
     if (aantal > 0) {
-      el.innerHTML += `<p>${aantal} &times; getoond${adding}</p>`
+      el.innerHTML += `<p>${aantal} impressies${adding}</p>`
     }
     document.getElementById('tmp').style.display = 'none'
   })
