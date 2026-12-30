@@ -9,9 +9,8 @@ export function create_chord_diagram(container, nodes, matrix) {
 
     const svg = d3.select(container)
         .append("svg")
-        .attr("viewBox", [-width / 2, -height / 2, width, height])
-        .attr("width", "100%")
-        .style("max-width", `${width}px`)
+        .attr("viewBox", "-450 -450 900 900")
+        .attr("preserveAspectRatio", "xMidYMid meet");
 
     const chords = d3.chord()
         .padAngle(0.025)
@@ -42,6 +41,7 @@ export function create_chord_diagram(container, nodes, matrix) {
         .attr("d", arc)
         .attr("fill", "#789")
         .attr("stroke", "#456")
+        .attr("class", "book-group")
     
     groups.append("text")
         .each(d => d.angle = (d.startAngle + d.endAngle) / 2 )

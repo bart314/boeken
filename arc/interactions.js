@@ -1,4 +1,5 @@
-export function setup_interactions(groups, ribbons) {
+export function setup_interactions(svg, groups, ribbons) {
+    let current_book = null;
 
     function highlightBook(bookIndex) {
         ribbons
@@ -18,7 +19,41 @@ export function setup_interactions(groups, ribbons) {
             .style("opacity", 0.8);
     }
 
-    groups
-        .on("pointerenter", (event, d) => highlightBook(d.index))
-        .on("pointerleave", resetHighlight);
+    groups.select("path")
+        .on("pointerenter", (event, d) => {
+            if (current_book === null) highlightBook(d.index)
+        })
+        .on("pointerleave", () => {
+            if (current_book === null) {
+                resetHighlight();
+            } else {
+                highlightBook(current_book);
+            }
+        })
+
+    groups.on("click", (event, d) => {
+        event.stopPropagation()
+
+        current_book = current_book === d.index ? null : d.index
+
+        console.log(current_book)
+        if (current_book === null) {
+            resetHighlight();
+        } else {
+            highlightBook(current_book);
+        }
+    })
+
+    svg.on("click", () => {
+        current_book = null
+        resetHighlight()
+    })
+
+    return {
+        clearSelection: () => {
+            current_book = null
+            resetHighlight()
+        },
+        getSelectedBook: () => current_book
+    }
 }

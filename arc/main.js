@@ -40,4 +40,4 @@ const {matrix, nodes} = await initialise()
 const { svg, groups, ribbons } =
     create_chord_diagram("#chord-diagram", nodes, matrix)
 
-setup_interactions(groups, ribbons)
+setup_interactions(svg, groups, ribbons)

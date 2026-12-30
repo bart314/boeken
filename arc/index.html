@@ -2,13 +2,41 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Document</title>
+    <title>Boeken: aanbevelingen graaf</title>
+    <style>
+        #container {
+            width:100vw;
+            height:100vh;
+            overflow:hidden;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+        }
+        
+        #chord-diagram {
+            width: 100%;
+            height: 100%;
+        }
+        
+        #chord-diagram svg {
+            width: 100%;
+            height: 100%;
+            max-width: none;
+            display: block;
+        }
+
+        text { font:normal 15px sans-serif; }
+
+        path.book-group { cursor: pointer; }
+    </style>
 </head>
 <body>
 
+  <div id="container">
     <div id="chord-diagram"></div>
+  </div>
 
-    <script src="main.js" type="module"></script>
+  <script src="main.js" type="module"></script>
     
 </body>
 
