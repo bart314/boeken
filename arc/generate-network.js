@@ -1,36 +1,30 @@
 const fs = require('fs')
 
-
 let nodes = []
 let links = []
 // fs.readFile('recommendations.json', (error,data) => console.log(JSON.parse(data)) )
 
-const data = JSON.parse(fs.readFileSync('recommendations.json'))
+const recommendations = JSON.parse(fs.readFileSync('recommendations.json'))
 const titels = JSON.parse(fs.readFileSync('boekendata.json'))
-//console.log(data)
 
-titels.forEach( titel => {
+// sorteren zodat de data idempotent wordt
+const books = titels
+    .toSorted( (a,b) => a.nr < b.nr)
 
-})
+const recs = recommendations
+    .toSorted( (a,b) => a.nr < b.nr)
 
-/*
-data.forEach( el => {
-    titel = titels.find( b => b.nr == el.nr).titel
-    nodes.push({
-        "nr":el.nr,
-        "degree": el.recommendations.length,
-        titel,
-    })
-    el.recommendations.forEach( r => {
+
+recs.forEach( el => {
+    for (r of el.recommendations) {
         links.push({
-            "source":el.nr,
-            "target":r,
+            "source": el.nr,
+            "target": r
         })
-    })
+    }
 })
-*/
 
-fs.writeFileSync('network.json', JSON.stringify({
-    "nodes": nodes, 
+fs.writeFileSync('chord-data.json', JSON.stringify({
+    "nodes": titels, 
     "links": links
 }))
