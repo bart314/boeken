@@ -4,17 +4,22 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Boeken: aanbevelingen graaf</title>
     <style>
+
+        * {
+            font-family:Calibri,Verdana, sans-serif;
+        }
+
         #container {
             width:100vw;
             height:100vh;
             overflow:hidden;
             display: flex;
-            justify-content: center;
+            justify-content: space-around;
             align-items: center;
         }
         
         #chord-diagram {
-            width: 100%;
+            width: 80%;
             height: 100%;
         }
         
@@ -26,14 +31,53 @@
         }
 
         text { font:normal 15px sans-serif; }
-
         path.book-group { cursor: pointer; }
+
+        #book-info { 
+            width:10%;
+            padding:10px;
+            box-shadow: rgba(0, 0, 0, 0.24) 0px 3px 8px;
+        }
+
+        #book-info:hover {
+            box-shadow: rgba(0, 0, 0, 0.25) 0px 54px 55px, rgba(0, 0, 0, 0.12) 0px -12px 30px, rgba(0, 0, 0, 0.12) 0px 4px 6px, rgba(0, 0, 0, 0.17) 0px 12px 13px, rgba(0, 0, 0, 0.09) 0px -3px 5px;
+        }
+
+        #book-info a {
+            display:flex;
+            flex-direction:column;
+            align-items: center;
+            text-decoration: none;
+            color:initial;
+        }
+
+        #book-info h1 {
+            width: 100%;
+            font-size:14px;
+            text-align: center;
+            margin-bottom:2px;
+            text-align:center;
+        }
+
+        #book-info img {
+            width:70%;
+        }
+
+        #book-info p {
+            margin:0;
+            margin-bottom:5px;
+            text-align:center;
+        }
     </style>
 </head>
 <body>
 
   <div id="container">
     <div id="chord-diagram"></div>
+
+    <div id="book-info">
+        <p>Selecteer een boek</p>
+    </div>
   </div>
 
   <script src="main.js" type="module"></script>

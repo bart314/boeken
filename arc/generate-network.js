@@ -4,8 +4,8 @@ let nodes = []
 let links = []
 // fs.readFile('recommendations.json', (error,data) => console.log(JSON.parse(data)) )
 
-const recommendations = JSON.parse(fs.readFileSync('recommendations.json'))
-const titels = JSON.parse(fs.readFileSync('boekendata.json'))
+const recommendations = JSON.parse(fs.readFileSync('../js/data/recommendations.json'))
+const titels = JSON.parse(fs.readFileSync('../js/data/boekendata.json'))
 
 // sorteren zodat de data idempotent wordt
 const books = titels
